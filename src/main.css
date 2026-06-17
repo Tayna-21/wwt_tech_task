@@ -1,2 +1,78 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+
+@theme {
+	--color-custom-dark-gray: #31393c;
+
+	--color-custom-light-gray: #b4b4b4;
+
+	--color-white: #ffffff;
+
+	--color-custom-green: #078691;
+
+	--color-custom-orange: #ff5f00;
+
+	--font-inter: 'Inter', sans-serif;
+
+	--padding-20: 20px;
+
+	--padding-30: 30px;
+
+	--height-2: 2px;
+}
+
+@utility modalBackground {
+	@apply fixed 
+           inset-0 
+           flex 
+           justify-center 
+           items-center;
+}
+
+@utility backgroundBlurred {
+	@apply absolute 
+           inset-0 
+           bg-black/30 
+           backdrop-blur-md;
+}
+
+@utility modalWrapper {
+	@apply flex 
+           flex-col 
+           max-w-7xl 
+           min-w-2xs 
+           w-[95vw] 
+           p-[15px] 
+           sm:p-[33px] 
+           bg-white 
+           rounded-2xl 
+           bg-black/30 
+           backdrop-blur-[300px];
+}
+
+@utility heading {
+	@apply w-full 
+           font-inter 
+           text-2xl 
+           md:text-[40px] 
+           font-medium 
+           text-custom-dark-gray;
+}
+
+@utility pseudoAfter {
+	@apply after:content-[''] 
+           after:absolute 
+           after:bottom-0 
+           after:left-0 
+           after:w-full 
+           after:h-2 
+           after:bg-custom-light-gray 
+           after:rounded-full;
+}
+
+@utility hoverBehavior {
+	@apply cursor-pointer 
+           transition-transform 
+           duration-200 
+           ease-in-out;
+}

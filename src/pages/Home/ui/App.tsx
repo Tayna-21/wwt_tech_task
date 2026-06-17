@@ -1,10 +1,34 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+
+import { useSelectedFilters } from '@/app/store'
+import { ModalWithFilters } from '@/features/ModalWithFilters'
+import { PrimaryButton } from '@/shared/ui/PrimaryButton'
+
 export const App = () => {
+	const savedFilters = useSelectedFilters(state => state.selectedFilters)
+	const [isModalOpen, setModalOpen] = useState(false)
+	const { t } = useTranslation('filter')
+
+	const openModal = () => {
+		setModalOpen(true)
+	}
+
+	const closeModal = () => {
+		setModalOpen(false)
+	}
+
 	return (
-		<section className="w-full h-dvh flex items-center justify-center">
-			{/* eslint-disable-next-line i18next/no-literal-string */}
-			<h1 className="text-6xl text-gray-600 mb-12">
-				WinWinTravel frontend test task
-			</h1>
-		</section>
+		<>
+			<section className="flex flex-col gap-6 items-start w-full h-dvh p-30 bg-slate-400">
+				<PrimaryButton
+					type={'button'}
+					value={t('modal.title')}
+					onClick={openModal}
+				/>
+				{isModalOpen && <ModalWithFilters closeModal={closeModal} />}
+				<div>{savedFilters.length > 0 && JSON.stringify(savedFilters)}</div>
+			</section>
+		</>
 	)
 }
