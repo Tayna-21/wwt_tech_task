@@ -1,17 +1,17 @@
 {
-    "modal": {
-        "title": "Filter",
-        "buttons": {
-            "apply": "Apply",
-            "clear": "Clear all parameters"
-        }
-    },
+	"modal": {
+		"title": "Filter",
+		"buttons": {
+			"apply": "Apply",
+			"clear": "Clear all parameters"
+		}
+	},
 
-    "confirmationDialog": {
-        "title": "Do you want to apply new filter",
-        "buttons": {
-            "applyAll": "Apply all filters",
-            "cancel": "Use old filters"
-        }
-    }
+	"confirmationDialog": {
+		"title": "Do you want to apply new filter",
+		"buttons": {
+			"applyAll": "Apply all filters",
+			"cancel": "Use old filters"
+		}
+	}
 }
