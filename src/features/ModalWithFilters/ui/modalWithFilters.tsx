@@ -135,19 +135,21 @@ export const ModalWithFilters: React.FC<ModalWithFiltersProps> = ({
 							</li>
 						))}
 					</ul>
-					<div className="relative flex justify-start md:justify-center items-center w-full pt-20 pseudoAfter after:top-0">
-						<PrimaryButton
-							type={'button'}
-							value={t('modal.buttons.apply')}
-							onClick={openConfirmationDialog}
-						/>
-						<button
-							type="reset"
-							onClick={clearAllFilters}
-							className="absolute right-0 bottom-1/2 translate-y-1/2 text-xs sm:text-base text-inter text-medium text-custom-green hoverBehavior hover:underline"
-						>
-							{t('modal.buttons.clear')}
-						</button>
+					<div className="relative pt-20 pseudoAfter after:top-0">
+						<div className="relative flex flex-col-reverse gap-6 sm:flex justify-center items-center w-full">
+							<PrimaryButton
+								type={'button'}
+								value={t('modal.buttons.apply')}
+								onClick={openConfirmationDialog}
+							/>
+							<button
+								type="reset"
+								onClick={clearAllFilters}
+								className="sm:absolute sm:right-0 sm:bottom-1/2 sm:translate-y-1/2 text-base text-inter text-medium text-custom-green hoverBehavior hover:underline"
+							>
+								{t('modal.buttons.clear')}
+							</button>
+						</div>
 					</div>
 					{isCofirmationDialogOpen && (
 						<ConfirmationDialog
