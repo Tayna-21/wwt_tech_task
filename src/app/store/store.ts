@@ -1,17 +1,29 @@
 import { create } from 'zustand'
+import { createJSONStorage, persist } from 'zustand/middleware'
 
 import { SearchRequestsOutputAction, SearchRequestsOutputState } from './types'
 
 export const useSelectedFilters = create<
 	SearchRequestsOutputState & SearchRequestsOutputAction
->((set, _get, store) => ({
-	selectedFilters: [],
+>()(
+	persist(
+		set => ({
+			selectedFilters: [],
 
-	selectFilters: data => {
-		set(() => ({ selectedFilters: data }))
-	},
+			selectFilters: data => {
+				set({ selectedFilters: data })
+			},
 
-	resetFilters: () => {
-		set(store.getInitialState())
-	}
-}))
+			resetFilters: () => {
+				set({ selectedFilters: [] })
+			}
+		}),
+		{
+			name: 'selected-filters',
+			storage: createJSONStorage(() => localStorage),
+			partialize: state => ({
+				selectedFilters: state.selectedFilters
+			})
+		}
+	)
+)
